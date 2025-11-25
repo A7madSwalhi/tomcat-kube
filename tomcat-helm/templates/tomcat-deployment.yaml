@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.configMaps.appName }}
+  labels:
+    app: {{ .Values.configMaps.appName }}
+spec:
+  replicas: {{ .Values.tomcat.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.configMaps.appName }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.configMaps.appName }}
+    spec:
+      containers:
+      - name: tomcat
+        image: {{ .Values.tomcat.image.repository }}:{{ .Values.tomcat.image.tag }}
+        ports:
+        - containerPort: {{ .Values.tomcat.port }}
+        env:
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: app-secret
+                key: DB_PASSWORD
+        envFrom:
+        - configMapRef:
+            name: app-cm
+        volumeMounts:
+        - name: server-config
+          mountPath: /usr/local/tomcat/conf/server.xml
+          subPath: server.xml
+        livenessProbe:
+          httpGet:
+            path: {{ .Values.tomcat.livenessProbe.path }}
+            port: {{ .Values.tomcat.port }}
+          initialDelaySeconds: {{ .Values.tomcat.livenessProbe.initialDelaySeconds }}
+          periodSeconds: {{ .Values.tomcat.livenessProbe.periodSeconds }}
+        readinessProbe:
+          httpGet:
+            path: {{ .Values.tomcat.readinessProbe.path }}
+            port: {{ .Values.tomcat.port }}
+          initialDelaySeconds: {{ .Values.tomcat.readinessProbe.initialDelaySeconds }}
+          periodSeconds: {{ .Values.tomcat.readinessProbe.periodSeconds }}
+      volumes:
+      - name: server-config
+        configMap:
+          name: server-cm

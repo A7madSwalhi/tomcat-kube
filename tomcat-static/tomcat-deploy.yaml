@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tomcat-app
+  namespace: tomcat
+  labels:
+    app: tomcat
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tomcat
+  template:
+    metadata:
+      labels:
+        app: tomcat
+    spec:
+      containers:
+      - name: tomcat
+        image: ahmadalsawalhi/tomcat-app:v1
+        ports:
+        - containerPort: 8888
+        env:
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: app-secret
+                key: DB_PASSWORD
+        envFrom:
+        - configMapRef:
+            name: app-cm
+        volumeMounts:
+        - name: server-config
+          mountPath: /usr/local/tomcat/conf/server.xml
+          subPath: server.xml
+        livenessProbe:
+          httpGet:
+            path: /login.jsp
+            port: 8888
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /login.jsp
+            port: 8888
+          initialDelaySeconds: 20
+          periodSeconds: 5
+      volumes:
+      - name: server-config
+        configMap:
+          name: server-cm
+
+
+
+
+---
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secret
+  namespace: tomcat
+type: Opaque
+stringData:
+  DB_PASSWORD: rootpass
+
+
+
+
+        

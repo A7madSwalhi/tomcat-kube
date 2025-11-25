@@ -1,0 +1,48 @@
+# Tomcat Configuration
+tomcat:
+  replicas: 3
+  image:
+    repository: ahmadalsawalhi/tomcat-app
+    tag: v1
+  port: 8888
+  
+  # Probes
+  livenessProbe:
+    path: /login.jsp
+    initialDelaySeconds: 5
+    periodSeconds: 10
+  readinessProbe:
+    path: /login.jsp
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+# MySQL Configuration
+mysql:
+  enabled: true
+  image: mysql:8.0
+  replicas: 1
+  port: 3306
+  storage: 10Gi
+  rootPassword: rootpass
+  # Create a regular user (not root)
+  appUser: appuser
+  appPassword: apppass
+  database: myapp
+
+# Database Configuration
+database:
+  host: mysql
+  port: 3306
+  name: myapp
+  user: appuser
+
+# Secrets
+secrets:
+  dbPassword: apppass
+
+# ConfigMaps
+configMaps:
+  appName: tomcat-app
+  environment: production
+  javaInitialMemory: "512m"
+  javaMaxMemory: "1024m"

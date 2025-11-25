@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-cm
+data:
+  DB_HOST: {{ .Values.database.host }}
+  DB_PORT: "{{ .Values.mysql.port }}"
+  DB_NAME: {{ .Values.database.name }}
+  DB_USER: {{ .Values.database.user }}
+  ENVIRONMENT: {{ .Values.configMaps.environment }}
+  JAVA_INITIAL_MEMORY: "{{ .Values.configMaps.javaInitialMemory }}"
+  JAVA_MAX_MEMORY: "{{ .Values.configMaps.javaMaxMemory }}"

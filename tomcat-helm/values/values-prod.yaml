@@ -1,0 +1,30 @@
+# Production Environment Values
+
+tomcat:
+  replicas: 5
+  port: 9999
+  livenessProbe:
+    initialDelaySeconds: 45
+    periodSeconds: 15
+  readinessProbe:
+    initialDelaySeconds: 30
+    periodSeconds: 10
+
+mysql:
+  storage: 50Gi
+  rootPassword: prod-secure-root-password-123
+  appPassword: prod-secure-app-password-456
+  database: myapp_prod
+
+database:
+  host: mysql
+  name: myapp_prod
+  user: appuser
+
+secrets:
+  dbPassword: prod-secure-app-password-456
+
+configMaps:
+  environment: production
+  javaInitialMemory: "1024m"
+  javaMaxMemory: "2048m"

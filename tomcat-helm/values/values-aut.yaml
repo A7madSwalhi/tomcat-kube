@@ -1,0 +1,30 @@
+# AUT (Automated User Testing) Environment Values
+
+tomcat:
+  replicas: 2
+  port: 7777
+  livenessProbe:
+    initialDelaySeconds: 20
+    periodSeconds: 10
+  readinessProbe:
+    initialDelaySeconds: 15
+    periodSeconds: 5
+
+mysql:
+  storage: 20Gi
+  rootPassword: aut-test-root-password-456
+  appPassword: aut-test-app-password-789
+  database: myapp_aut
+
+database:
+  host: mysql
+  name: myapp_aut
+  user: appuser
+
+secrets:
+  dbPassword: aut-test-app-password-789
+
+configMaps:
+  environment: aut
+  javaInitialMemory: "256m"
+  javaMaxMemory: "512m"
