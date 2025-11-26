@@ -6,6 +6,10 @@ spec:
   selector:
     app: {{ .Values.configMaps.appName }}
   ports:
-    - port: {{ .Values.tomcat.port }}
+    - name: http
+      port: {{ .Values.tomcat.port }}
       targetPort: {{ .Values.tomcat.port }}
+    - name: https
+      port: {{ .Values.tomcat.porthttps }}
+      targetPort: {{ .Values.tomcat.porthttps }}
   type: NodePort

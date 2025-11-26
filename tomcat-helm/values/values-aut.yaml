@@ -3,6 +3,7 @@
 tomcat:
   replicas: 2
   port: 7777
+  porthttps: 7878
   livenessProbe:
     initialDelaySeconds: 20
     periodSeconds: 10

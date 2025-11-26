@@ -23,11 +23,22 @@ data:
       <Service name="Catalina">
         <Connector port="{{ .Values.tomcat.port }}" protocol="HTTP/1.1"
                    connectionTimeout="20000"
-                   redirectPort="8443"
+                   redirectPort="{{ .Values.tomcat.porthttps }}"
                    maxHttpHeaderSize="8192"
                    maxConnections="10000"
                    maxThreads="200"
                    minSpareThreads="10" />
+
+        <Connector port="{{ .Values.tomcat.porthttps }}" protocol="org.apache.coyote.http11.Http11NioProtocol"
+                    maxThreads="150" SSLEnabled="true">
+          <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />
+          <SSLHostConfig>
+               <Certificate certificateKeystoreFile="conf/keystore.jks"
+                              certificateKeystorePassword="ahmad123" type="RSA" />
+          </SSLHostConfig>
+        </Connector>
+
+        
 
         <Engine name="Catalina" defaultHost="localhost">
           <Realm className="org.apache.catalina.realm.LockOutRealm">

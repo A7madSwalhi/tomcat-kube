@@ -3,8 +3,9 @@ tomcat:
   replicas: 3
   image:
     repository: ahmadalsawalhi/tomcat-app
-    tag: v1
+    tag: probe
   port: 8888
+  porthttps: 9999
   
   # Probes
   livenessProbe:
